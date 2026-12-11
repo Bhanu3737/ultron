@@ -97,7 +97,7 @@ const say = (text, mood) => (onboarding ? ob({ kind: 'say', text, mood }) : ui({
 const sayOut = say;
 
 const VERSION = process.env.ULTRON_VERSION || '0.0.0';
-const UPDATE_REPO = 'YOUR_GITHUB_USER/ultron';
+const UPDATE_REPO = 'Bhanu3737/ultron';
 const HOME = os.homedir();
 // The default second brain's folder name, "<First> OS" (EricTech OS on Eric's Mac), read once.
 const BRAIN_NAME = brainName(accountNames({ user: (() => { try { return os.userInfo().username; } catch { return ''; } })() }));
@@ -2207,7 +2207,7 @@ async function saveDiagnostics() {
     logLine('diagnostics', { bytes: (await fs.stat(file)).size });
     reveal(file);
     const where = path.basename(path.dirname(file)) || 'your home folder';
-    say(`Saved ${path.basename(file)} in ${where}. Attach it to an issue at github.com/YOUR_GITHUB_USER/ultron/issues, or send it to whoever is helping you.`, 'happy');
+    say(`Saved ${path.basename(file)} in ${where}. Attach it to an issue at github.com/Bhanu3737/ultron/issues, or send it to whoever is helping you.`, 'happy');
     panelNote(`Saved ${path.basename(file)} in ${where}.`);
   } catch (e) {
     console.error('diagnostics', e);

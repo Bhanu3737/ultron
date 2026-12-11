@@ -25,19 +25,19 @@
 macOS and Linux:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/ultron/main/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Bhanu3737/ultron/main/get.sh | bash
 ```
 
 Windows (PowerShell):
 
 ```powershell
-curl.exe -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/ultron/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
+curl.exe -fsSL https://raw.githubusercontent.com/Bhanu3737/ultron/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
 ```
 
 Build from source instead:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USER/ultron.git
+git clone https://github.com/Bhanu3737/ultron.git
 cd ultron/showcase/tauri
 (cd sidecar && npm ci && npm test)
 ./build.sh
@@ -139,6 +139,6 @@ Risky things start off. Defaults:
 - License: [AGPL-3.0](LICENSE). Share source if you ship changes
 - Other licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
-<sub>Art by Ken Kai. Not affiliated with Marvel, Disney or Valve. [Takedown request](https://github.com/YOUR_GITHUB_USER/ultron/issues)</sub>
+<sub>Art by Ken Kai. Not affiliated with Marvel, Disney or Valve. [Takedown request](https://github.com/Bhanu3737/ultron/issues)</sub>
 
 <p align="center"><sub>Made by Eric Tech</sub></p>

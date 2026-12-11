@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Ultron one-line installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/ultron/main/get.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Bhanu3737/ultron/main/get.sh | bash
 #
 # macOS: downloads the latest release's DMG for this Mac's chip, puts Ultron.app in /Applications (or
 # ~/Applications when /Applications isn't writable) and opens it. Files curl downloads carry no Gatekeeper
@@ -15,7 +15,7 @@
 #
 # Environment:
 #   ULTRON_VERSION    same as --version
-#   ULTRON_REPO       GitHub owner/repo to download from (default YOUR_GITHUB_USER/ultron)
+#   ULTRON_REPO       GitHub owner/repo to download from (default Bhanu3737/ultron)
 #   ULTRON_URL        exact file URL to install instead (file:// works; used for testing)
 #
 # Written for bash 3.2 (stock macOS). The whole script lives in main(), called on the last line, so a
@@ -118,7 +118,7 @@ EOF
 
 main() {
   local version="${ULTRON_VERSION:-}" open=1
-  local repo="${ULTRON_REPO:-YOUR_GITHUB_USER/ultron}"
+  local repo="${ULTRON_REPO:-Bhanu3737/ultron}"
 
   while [ $# -gt 0 ]; do
     case "$1" in

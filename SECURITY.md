@@ -6,11 +6,11 @@ them on, click and type in other apps, write files and run commands. Security re
 
 ## Supported versions
 
-Only the latest release gets security fixes: [latest GitHub release](https://github.com/YOUR_GITHUB_USER/ultron/releases/latest).
+Only the latest release gets security fixes: [latest GitHub release](https://github.com/Bhanu3737/ultron/releases/latest).
 
 ## Reporting a vulnerability
 
-Please **do not open a public issue**. Report privately through [GitHub security advisories](https://github.com/YOUR_GITHUB_USER/ultron/security/advisories/new).
+Please **do not open a public issue**. Report privately through [GitHub security advisories](https://github.com/Bhanu3737/ultron/security/advisories/new).
 
 Include:
 

@@ -1,13 +1,13 @@
 # Ultron one-line installer for Windows 10 and 11 (stock Windows PowerShell 5.1 and the built-in curl.exe).
 #
-#   curl.exe -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/ultron/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
+#   curl.exe -fsSL https://raw.githubusercontent.com/Bhanu3737/ultron/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
 #
 # Downloads the latest release's installer, runs it silently (per user, no admin prompt) and opens Ultron.
 # Use curl.exe, not curl: in Windows PowerShell 5.1, curl is an alias for Invoke-WebRequest.
 #
 # Environment:
 #   ULTRON_VERSION   install that release (for example v0.2.0) instead of the latest
-#   ULTRON_REPO      GitHub owner/repo to download from (default YOUR_GITHUB_USER/ultron)
+#   ULTRON_REPO      GitHub owner/repo to download from (default Bhanu3737/ultron)
 #   ULTRON_URL       exact installer URL to use instead
 #   ULTRON_NO_OPEN   set to 1 to install without starting Ultron
 #
@@ -21,7 +21,7 @@
 
   # Keep in step with the "Attach to a draft release" step in .github/workflows/release.yml.
 $name = 'Ultron-windows-x64-setup.exe'
-$repo = if ($env:ULTRON_REPO) { $env:ULTRON_REPO } else { 'YOUR_GITHUB_USER/ultron' }
+$repo = if ($env:ULTRON_REPO) { $env:ULTRON_REPO } else { 'Bhanu3737/ultron' }
   $url = $env:ULTRON_URL
   if (-not $url) {
     if ($env:ULTRON_VERSION) { $url = "https://github.com/$repo/releases/download/$($env:ULTRON_VERSION)/$name" }

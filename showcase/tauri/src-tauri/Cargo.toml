@@ -4,8 +4,8 @@ version = "0.2.12"
 edition = "2021"
 license = "AGPL-3.0-only"
 description = "Ultron: an AI desktop companion (based on Roamies)"
-repository = "https://github.com/YOUR_GITHUB_USER/ultron"
-homepage = "https://github.com/YOUR_GITHUB_USER/ultron"
+repository = "https://github.com/Bhanu3737/ultron"
+homepage = "https://github.com/Bhanu3737/ultron"
 
 [build-dependencies]
 tauri-build = { version = "=2.7.6", features = [] }

@@ -13,7 +13,7 @@
 # and createUpdaterArtifacts on, each build also uploads a signed update bundle and the manifest job writes latest.json;
 # without them there's no latest.json.
 #
-# Asset names are stable (no version in them) so https://github.com/YOUR_GITHUB_USER/ultron/releases/latest/download/<name>
+# Asset names are stable (no version in them) so https://github.com/Bhanu3737/ultron/releases/latest/download/<name>
 # always points at the newest published release. get.sh and get.ps1 download these names:
 #   Ultron-macos-arm64.dmg  Ultron-macos-x64.dmg  Ultron-windows-x64-setup.exe
 #   Ultron-linux-x64.AppImage  Ultron-linux-x64.deb  Ultron-linux-x64.rpm
