@@ -1,11 +1,11 @@
 {
-  "name": "jarvis-sidekick",
-  "description": "The Jarvis agent: a Node sidecar for the Jarvis desktop app (based on Roamies)",
+  "name": "ultron-sidekick",
+  "description": "The Ultron agent: a Node sidecar for the Ultron desktop app (based on Roamies)",
   "private": true,
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "https://github.com/EricTechPro/jarvis.git",
+    "url": "https://github.com/YOUR_GITHUB_USER/ultron.git",
     "directory": "showcase/tauri/sidecar"
   },
   "type": "module",

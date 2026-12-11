@@ -135,6 +135,7 @@ pub(crate) fn init_hotkeys(app: &AppHandle) {
         }
         let summon = e.id() == SUMMON_ID.load(Ordering::Relaxed);
         let snap = e.id() == SNAP_ID.load(Ordering::Relaxed);
+        let kill = e.id() == LIST_ID.load(Ordering::Relaxed);
         let list = e.id() == LIST_ID.load(Ordering::Relaxed);
         let esc = e.id() != 0 && e.id() == ESC_ID.load(Ordering::Relaxed);
         if esc {
@@ -150,7 +151,7 @@ pub(crate) fn init_hotkeys(app: &AppHandle) {
             });
             return;
         }
-        if !summon && !snap && !list {
+        if !summon && !snap && !list && !kill {
             return;
         }
         let app2 = app.clone();
@@ -159,6 +160,8 @@ pub(crate) fn init_hotkeys(app: &AppHandle) {
             cancel_voice(&app2);
             if summon {
                 to_overlays(&app2, &json!({ "kind": "summon" }));
+            } else if kill {
+                to_sidecar(&app2, &json!({ "type": "listen_cancel" }));
             } else if list {
                 to_sidecar(&app2, &json!({ "type": "show_list" }));
             } else {

@@ -1,15 +1,15 @@
-# Jarvis one-line installer for Windows 10 and 11 (stock Windows PowerShell 5.1 and the built-in curl.exe).
+# Ultron one-line installer for Windows 10 and 11 (stock Windows PowerShell 5.1 and the built-in curl.exe).
 #
-#   curl.exe -fsSL https://raw.githubusercontent.com/EricTechPro/jarvis/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
+#   curl.exe -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/ultron/main/get.ps1 | powershell -NoProfile -ExecutionPolicy Bypass -Command -
 #
-# Downloads the latest release's installer, runs it silently (per user, no admin prompt) and opens Jarvis.
+# Downloads the latest release's installer, runs it silently (per user, no admin prompt) and opens Ultron.
 # Use curl.exe, not curl: in Windows PowerShell 5.1, curl is an alias for Invoke-WebRequest.
 #
 # Environment:
-#   JARVIS_VERSION   install that release (for example v0.2.0) instead of the latest
-#   JARVIS_REPO      GitHub owner/repo to download from (default EricTechPro/jarvis)
-#   JARVIS_URL       exact installer URL to use instead
-#   JARVIS_NO_OPEN   set to 1 to install without starting Jarvis
+#   ULTRON_VERSION   install that release (for example v0.2.0) instead of the latest
+#   ULTRON_REPO      GitHub owner/repo to download from (default YOUR_GITHUB_USER/ultron)
+#   ULTRON_URL       exact installer URL to use instead
+#   ULTRON_NO_OPEN   set to 1 to install without starting Ultron
 #
 # Read from stdin, PowerShell runs each complete statement as soon as it has it, so everything sits in one
 # script block that closes on the last line: a download cut off halfway through runs nothing. Keep this file
@@ -20,8 +20,8 @@
   $ProgressPreference = 'SilentlyContinue'
 
   # Keep in step with the "Attach to a draft release" step in .github/workflows/release.yml.
-  $name = 'Jarvis-windows-x64-setup.exe'
-  $repo = if ($env:JARVIS_REPO) { $env:JARVIS_REPO } else { 'EricTechPro/jarvis' }
+$name = 'Ultron-windows-x64-setup.exe'
+$repo = if ($env:ULTRON_REPO) { $env:ULTRON_REPO } else { 'YOUR_GITHUB_USER/ultron' }
   $url = $env:JARVIS_URL
   if (-not $url) {
     if ($env:JARVIS_VERSION) { $url = "https://github.com/$repo/releases/download/$($env:JARVIS_VERSION)/$name" }
@@ -52,21 +52,21 @@
 
     # Close a running copy so the installer can replace it (roamies: its program name before the rename).
     $dirs = @((Join-Path $env:LOCALAPPDATA 'Jarvis'), (Join-Path $env:ProgramFiles 'Jarvis'))
-    Get-Process -Name jarvis, roamies -ErrorAction SilentlyContinue | Where-Object {
+    Get-Process -Name ultron, roamies -ErrorAction SilentlyContinue | Where-Object {
       $p = $_.Path; $p -and ($dirs | Where-Object { $p.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) })
     } | Stop-Process -Force -ErrorAction SilentlyContinue
 
-    Write-Host '-> installing'
+    Write-Host '-> installing Ultron'
     $proc = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
     if ($proc.ExitCode -ne 0) { throw "the installer failed (exit code $($proc.ExitCode))" }
 
-    $app = $dirs | ForEach-Object { Join-Path $_ 'jarvis.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
+    $app = $dirs | ForEach-Object { Join-Path $_ 'ultron.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
     if (-not $app) { throw 'the installer finished, but Jarvis is not where it should be' }
     # The programs an install from before the rename left beside it (roamies.exe and its helpers): unused now.
     Get-ChildItem (Split-Path $app) -Filter 'roamies*.exe' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 
     if ($env:JARVIS_NO_OPEN -ne '1') { Start-Process -FilePath $app }
-    Write-Host "Jarvis is installed in $(Split-Path $app)" -ForegroundColor Green
+    Write-Host "Ultron is installed in $(Split-Path $app)" -ForegroundColor Green
   } catch {
     Write-Host "error: $($_.Exception.Message)" -ForegroundColor Red
     exit 1

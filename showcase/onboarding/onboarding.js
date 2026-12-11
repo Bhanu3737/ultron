@@ -10,7 +10,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const invoke = window.__TAURI__?.core?.invoke ?? preview();
   const send = (msg) => invoke('sidecar_send', { msg }).catch(() => {});
-  const sfx = (name, arg) => Jarvis.sfx?.play(name, arg);
+  const sfx = (name, arg) => Ultron.sfx?.play(name, arg);
 
   // ---------------------------------------------------------------- the Sidekick
   const canvas = $('jarvis'), ctx = canvas.getContext('2d'), quipEl = $('quip'), tailEl = $('quip-tail');
@@ -259,9 +259,9 @@
         else if (st === 'granted') side = okMark(this.asked[r.id] || !isMac() ? 'Allowed' : 'Already allowed');
         else if (this.waiting === r.id) side = el('span', { className: 'waiting', textContent: 'Waiting for you…' });
         else if (r.id === 'screen' && this.asked.screen) side = el('span', { className: 'pair' },
-          el('button', { className: 'px btn ghost', type: 'button', textContent: 'Settings', onclick: () => { this.openSettings(r); quip('Switch on Jarvis'); } }),
+          el('button', { className: 'px btn ghost', type: 'button', textContent: 'Open Settings', onclick: () => { this.openSettings(r); quip('Switch on Ultron'); } }),
           el('button', { className: 'px btn primary', type: 'button', textContent: 'Reopen', onclick: () => { quip('Be right back!'); setTimeout(() => invoke('relaunch'), 400); } }));
-        else if (st === 'denied' || this.asked[r.id]) side = el('button', { className: 'px btn ghost', type: 'button', textContent: 'Open Settings', onclick: () => { this.openSettings(r); quip(isMac() ? 'Switch Jarvis on!' : 'Turn on desktop apps!', 4); } });
+        else if (st === 'denied' || this.asked[r.id]) side = el('button', { className: 'px btn ghost', type: 'button', textContent: 'Open Settings', onclick: () => { this.openSettings(r); quip(isMac() ? 'Switch Ultron on!' : 'Turn on desktop apps!', 4); } });
         else if (!isMac()) side = el('span', { className: 'waiting', textContent: 'Checking…' });
         else side = el('button', { className: 'px btn primary', type: 'button', textContent: 'Allow', onclick: () => this.allow(r) });
         const li = el('li', { className: `px row${st === 'granted' ? ' granted' : r === firstPending ? ' focus' : ''}`, id: `perm-${r.id}` },
@@ -279,7 +279,7 @@
       if (state?.login != null) {
         const ls = el('button', { className: 'px switch', type: 'button', role: 'switch' });
         ls.setAttribute('aria-checked', String(!!state.login));
-        ls.setAttribute('aria-label', 'Open Jarvis at login');
+        ls.setAttribute('aria-label', 'Open Ultron at login');
         ls.onclick = () => { const on = ls.getAttribute('aria-checked') !== 'true'; ls.setAttribute('aria-checked', String(on)); send({ type: 'set_login', on }); if (on) quip("See you every morning!"); };
         list.append(el('li', { className: 'px row' },
           el('div', {}, el('h2', { textContent: 'Open at login' }), el('p', { textContent: 'Start with your computer.' })), ls));
@@ -579,7 +579,7 @@
     ready: () => replies.live() || replies.mode() === 'text' || replies.on(),
     render() {
       if (replies.live()) return replies.renderLive();
-      $('voice-lead').textContent = 'Text shows in my bubbles. Voice also says it out loud. Change it any time in the Jarvis panel.';
+      $('voice-lead').textContent = 'Text shows in my bubbles. Voice also says it out loud. Change it any time in the Ultron panel.';
       $('replies').hidden = false;
       const mode = replies.mode(), on = replies.on(), t = TTS[replies.tts()];
       const CARDS = [
@@ -621,7 +621,7 @@
       $('fish-change').setAttribute('aria-expanded', String(replies.changing));
       $('fish-save').disabled = replies.saving;
       $('fish-save').textContent = replies.saving ? 'Checking…' : 'Save';
-      // Talking hands-free (needs voice): open the mic for an answer, and wake on "Hey Jarvis" where there's a wake word.
+      // Talking hands-free (needs voice): open the mic for an answer, and wake on "Hey Ultron" where there's a wake word.
       $('talk-rows').hidden = !state?.voice;
       $('wake-row').hidden = !(state?.wakeOk ?? isMac());
       $('autolisten-switch').setAttribute('aria-checked', String(!!state?.autoListen));
@@ -859,7 +859,7 @@
       const snapped = f >= 1;
       $('pen-stroke').classList.toggle('snapped', snapped);
       // The cursor leads the ink, then drifts off after the snap; everything fades before the next go.
-      // Outward from Jarvis, so the cursor and keys never cover it.
+      // Outward from Ultron, so the cursor and keys never cover it.
       const head = shown.at(-1), drift = snapped ? Math.min(1, (t - penDemo.START - penDemo.DRAW) / 1.2) : 0;
       const len = Math.hypot(head[0], head[1]) || 1, ux = head[0] / len, uy = head[1] / len;
       const cx = head[0] + ux * drift * 24, cy = head[1] + uy * drift * 24;
@@ -1002,9 +1002,9 @@
       $('h-4').textContent = mac ? 'Find me up here' : linux ? 'Find me in the tray' : 'Find me down here';
       $('find-where').textContent = mac ? 'I live in your menu bar. Click ' : linux ? 'I live in the system tray. Click ' : 'I live in the system tray, at the bottom right of your taskbar. Click ';
       // Linux: GNOME shows no tray without an extension, and opening Jarvis again works anywhere.
-      $('find-tip').innerHTML = linux ? "No tray on your desktop? On GNOME, add the <b>AppIndicator</b> extension. Or just open Jarvis again from your apps: that opens my panel." : "Don't see me? Click the <b>^</b> arrow next to the clock. To keep me in view, drag my icon onto the taskbar.";
+      $('find-tip').innerHTML = linux ? "No tray on your desktop? On GNOME, add the <b>AppIndicator</b> extension. Or just open Ultron again from your apps: that opens my panel." : "Don't see me? Click the <b>^</b> arrow next to the clock. To keep me in view, drag my icon onto the taskbar.";
       $('find-tip').hidden = mac;
-      // Windows: straight to the Taskbar settings, where Jarvis is switched on under Other system tray icons.
+      // Windows: straight to the Taskbar settings, where Ultron is switched on under Other system tray icons.
       $('find-show').hidden = mac || linux;
       $('find-bar').classList.toggle('taskbar', !mac);
       poseFn = POSE.point(1.25, mac ? -1.45 : 1.2);
@@ -1094,7 +1094,7 @@
       chat.voiceHint();
       chat.render();
     },
-    leave() { poseFn = null; Jarvis.voiceOut?.stop(); },
+    leave() { poseFn = null; Ultron.voiceOut?.stop(); },
     over: () => ['done', 'skipped', 'no_model', 'failed'].includes(chat.status),
     nav() {
       const over = chat.over();
@@ -1209,7 +1209,7 @@
       if (chat.status !== 'asking') return;
       if (msg.type === 'state' && msg.state === 'listening') {
         chat.heard = false; chat.before = input.value; input.value = ''; input.placeholder = 'Listening…';
-        talk.classList.add('on'); poseFn = POSE.listen(); sfx('listen'); Jarvis.voiceOut?.stop();
+        talk.classList.add('on'); poseFn = POSE.listen(); sfx('listen'); Ultron.voiceOut?.stop();
       } else if (msg.type === 'level') voice.target = clamp(msg.v, 0, 1);
       else if (msg.type === 'partial') input.value = msg.text;
       else if (msg.type === 'final') {
@@ -1248,7 +1248,7 @@
     ready: () => !brain.saving && (brain.choice !== 'existing' || !!brain.folder),
     sub(id) {
       if (id === 'desktop') return state?.brain?.desktop ? state.brain.desktop.replace(/^\/(Users|home)\/[^/]+/, '~') : 'A new folder on your Desktop';
-      return id === 'existing' ? 'An Obsidian vault or notes folder' : 'Set one up later in the Jarvis panel';
+      return id === 'existing' ? 'An Obsidian vault or notes folder' : 'Set one up later in the Ultron panel';
     },
     render() {
       $('brain-choices').replaceChildren(...BRAIN_CHOICES.map(([id, name]) => {

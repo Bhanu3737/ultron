@@ -38,13 +38,13 @@
   --ink: #e8fffa;
   --ink-2: #b4d8d1;
   --ink-3: #8ab8b0;
-  --accent: #78ffe2;
-  --accent-hi: #a8ffed;
-  --accent-lo: #5ce6c9;
+  --accent: #7DF9FF;
+  --accent-hi: #7DF9FF;
+  --accent-lo: #7DF9FF;
   --accent-ink: #032722;
   --line: #1d4a48;
-  --line-hi: #2f7c74;
-  --line-hot: #4fbfa9;
+  --line-hi: #2a6a6e;
+  --line-hot: #3a9a9e;
   --danger: #ffb4a8;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --display: "Doto", ui-monospace, monospace;

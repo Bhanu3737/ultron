@@ -8,8 +8,8 @@
 (() => {
   const R = window.Jarvis;
   const css = `
-.rp { --bg: #051214; --panel: #071a1c; --ink: #e8fffa; --ink-2: #b4d8d1; --ink-3: #8ab8b0; --accent: #78ffe2;
-  --line-hi: #2f7c74; --line-hot: #4fbfa9; --s: 2px; --ease: cubic-bezier(.2, .8, .2, 1);
+.rp { --bg: #051214; --panel: #071a1c; --ink: #e8fffa; --ink-2: #b4d8d1; --ink-3: #8ab8b0; --accent: #7DF9FF;
+  --line-hi: #2a6a6e; --line-hot: #3a9a9e; --s: 2px; --ease: cubic-bezier(.2, .8, .2, 1);
   --notch: polygon(
     calc(var(--s) * 2) 0, calc(100% - var(--s) * 2) 0, calc(100% - var(--s) * 2) var(--s), calc(100% - var(--s)) var(--s),
     calc(100% - var(--s)) calc(var(--s) * 2), 100% calc(var(--s) * 2), 100% calc(100% - var(--s) * 2),
@@ -54,7 +54,7 @@
 .rp-body :dir(rtl) { font-family: "Jarvis Arabic RTL", "Martian Mono", "Jarvis Arabic", ui-monospace, Menlo, monospace; }
 .rp-body pre, .rp-body code, .rp-body :dir(rtl) pre, .rp-body :dir(rtl) code { font-family: "Martian Mono", "Jarvis Arabic", ui-monospace, Menlo, monospace; }
 .rp-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; cursor: pointer; }
-.rp-body a:hover { color: #a8ffed; }
+.rp-body a:hover { color: #7DF9FF; }
 .rp-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .rp-body li > ul, .rp-body li > ol { margin: 6px 0 0; }
 .rp-body blockquote { margin: 0 0 8px; padding: 2px 0 2px 12px; border-left: 2px solid var(--line-hi); color: var(--ink-2); }

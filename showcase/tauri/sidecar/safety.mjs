@@ -553,12 +553,15 @@ export const isYes = (text) => /^\s*(y|yes|yeah|yep|yup|ok|okay|sure|go|go ahead
  *  'favicon' (fetched for a card, like web_fetch), 'type' (into a field, like act_in_app: only with actions allowed;
  *  the macOS helper still refuses the HANDS_OFF apps), 'copy' (to the clipboard), 'button' (a next-step button:
  *  ask sends its words as a new request, open and copy follow the rules above). */
-export function checkDrawAction({ kind, url, text, action } = {}, { allowActions = false } = {}) {
+export function checkDrawAction({ kind, url, text, action } = {}, { allowActions = false, perAppAllowlist = [] } = {}) {
   switch (kind) {
     case 'open': return checkLink(url);
     case 'photo': case 'favicon': return checkUrl(url);
     case 'type':
       if (!allowActions) return verdict(BLOCK, 'Typing into apps is switched off (Allow File Edits & Commands).');
+      if (perAppAllowlist.length > 0 && url && !perAppAllowlist.some((a) => String(url).includes(a))) {
+        return verdict(BLOCK, 'This app is not in your per-app allowlist.');
+      }
       if (!String(text ?? '').length || String(text).length > 2000) return verdict(BLOCK, 'Nothing (or far too much) to type.');
       return verdict(SAFE);
     case 'copy': return String(text ?? '').length && String(text).length <= 10_000 ? verdict(SAFE) : verdict(BLOCK, 'Nothing (or far too much) to copy.');

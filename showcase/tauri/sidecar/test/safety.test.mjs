@@ -285,7 +285,7 @@ console.log('sed print tests: all passed');
 
 // Drawing: links open like links in a reply, pictures fetch like web_fetch, typing needs actions allowed, buttons only ask, open or copy.
 {
-  const on = { allowActions: true }, off = { allowActions: false };
+  const on = { allowActions: true, perAppAllowlist: [' calculator', ' terminal'] }, off = { allowActions: false, perAppAllowlist: [] };
   const lv = (a, o = off) => checkDrawAction(a, o).level;
   assert.equal(lv({ kind: 'open', url: 'https://example.com/x' }), SAFE, 'open a web page');
   assert.equal(lv({ kind: 'open', url: 'file:///etc/passwd' }), BLOCK, 'open a file link');
@@ -296,6 +296,10 @@ console.log('sed print tests: all passed');
   assert.equal(lv({ kind: 'type', text: 'hello' }, off), BLOCK, 'typing with actions off');
   assert.equal(lv({ kind: 'type', text: 'hello' }, on), SAFE, 'typing with actions on');
   assert.equal(lv({ kind: 'type', text: '' }, on), BLOCK, 'typing nothing');
+  assert.equal(lv({ kind: 'type', text: 'hello' }, { allowActions: true, perAppAllowlist: [] }), SAFE, 'typing without allowlist entries allows');
+  assert.equal(lv({ kind: 'type', text: 'hello', url: ' calculator' }, { allowActions: true, perAppAllowlist: [' calculator'] }), SAFE, 'typing with allowlist entry matches (calculator)');
+  assert.equal(lv({ kind: 'type', text: 'hello', url: ' terminal' }, { allowActions: true, perAppAllowlist: [' terminal'] }), SAFE, 'typing with allowlist entry matches (terminal)');
+  assert.equal(lv({ kind: 'type', text: 'hello', url: ' word' }, { allowActions: true, perAppAllowlist: [' calculator'] }), BLOCK, 'typing without matching allowlist entry blocks');
   assert.equal(lv({ kind: 'copy', text: 'npm i' }), SAFE, 'copy');
   assert.equal(lv({ kind: 'copy', text: 'x'.repeat(10_001) }), BLOCK, 'copy too much');
   assert.equal(lv({ kind: 'button', action: { do: 'ask', value: 'Show me the next step' } }), SAFE, 'ask button');

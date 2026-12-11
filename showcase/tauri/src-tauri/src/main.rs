@@ -1976,6 +1976,9 @@ fn main() {
             if let Err(e) = set_hotkey(1, "Control+Alt+KeyA") {
                 eprintln!("could not register the area shortcut: {e}");
             }
+            if let Err(e) = set_hotkey(2, "Control+Alt+Esc") {
+                eprintln!("could not register the kill switch shortcut: {e}");
+            }
             #[cfg(target_os = "macos")]
             refresh_screen_notches();
             build_overlays(app.handle())?;

@@ -1,23 +1,22 @@
 #!/usr/bin/env bash
-# Jarvis one-line installer for macOS and Linux.
+# Ultron one-line installer for macOS and Linux.
 #
-#   curl -fsSL https://raw.githubusercontent.com/EricTechPro/jarvis/main/get.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/ultron/main/get.sh | bash
 #
-# macOS: downloads the latest release's DMG for this Mac's chip, puts Jarvis.app in /Applications (or
+# macOS: downloads the latest release's DMG for this Mac's chip, puts Ultron.app in /Applications (or
 # ~/Applications when /Applications isn't writable) and opens it. Files curl downloads carry no Gatekeeper
 # quarantine flag, so the unsigned build opens without the "damaged" warning.
 # Linux (beta, x86_64): puts the AppImage in ~/Applications, adds a menu entry and starts it.
 #
 # Options:
 #   --version <tag>   install that release (for example v0.2.0) instead of the latest
-#   --no-open         install only, don't start Jarvis
+#   --no-open         install only, don't start Ultron
 #   -h, --help        show this help
 #
 # Environment:
-#   JARVIS_VERSION    same as --version
-#   JARVIS_REPO       GitHub owner/repo to download from (default EricTechPro/jarvis)
-#   JARVIS_URL        exact file URL to install instead (file:// works; used for testing)
-#   JARVIS_APP_DIR    folder to install into (default /Applications on macOS, ~/Applications on Linux)
+#   ULTRON_VERSION    same as --version
+#   ULTRON_REPO       GitHub owner/repo to download from (default YOUR_GITHUB_USER/ultron)
+#   ULTRON_URL        exact file URL to install instead (file:// works; used for testing)
 #
 # Written for bash 3.2 (stock macOS). The whole script lives in main(), called on the last line, so a
 # download cut off halfway through runs nothing.
@@ -34,9 +33,9 @@ usage() { sed -n '2,21p' "${BASH_SOURCE[0]:-$0}" 2>/dev/null | sed 's/^# \{0,1\}
 # Release asset names. Keep in step with the "Attach to a draft release" step in .github/workflows/release.yml.
 asset_for() {
   case "$1" in
-    Darwin-arm64) echo "Jarvis-macos-arm64.dmg" ;;
-    Darwin-x86_64) echo "Jarvis-macos-x64.dmg" ;;
-    Linux-x86_64) echo "Jarvis-linux-x64.AppImage" ;;
+    Darwin-arm64) echo "Ultron-macos-arm64.dmg" ;;
+    Darwin-x86_64) echo "Ultron-macos-x64.dmg" ;;
+    Linux-x86_64) echo "Ultron-linux-x64.AppImage" ;;
     *) return 1 ;;
   esac
 }
@@ -65,10 +64,10 @@ install_macos() {
   osascript -e 'tell application id "com.erictech.jarvis" to quit' >/dev/null 2>&1 || true
   # The menu bar app keeps running after that quit, so the old version would stay in memory: end it and its helpers
   # (the Node sidecar leads its own process group and outlives it otherwise), waiting up to 5 s.
-  pkill -f '/Jarvis\.app/Contents/MacOS/' >/dev/null 2>&1 || true
+  pkill -f '/Ultron\.app/Contents/MacOS/' >/dev/null 2>&1 || true
   for _ in 1 2 3 4 5; do pgrep -f '/Jarvis\.app/Contents/MacOS/' >/dev/null 2>&1 || break; sleep 1; done
 
-  say "-> installing to $dest/Jarvis.app"
+  say "-> installing to $dest/Ultron.app"
   rm -rf "$dest/Jarvis.app"
   ditto "$app" "$dest/Jarvis.app" || { hdiutil detach -quiet "$mnt" || true; die "couldn't copy Jarvis.app to $dest."; }
   hdiutil detach -quiet "$mnt" || true
@@ -76,7 +75,7 @@ install_macos() {
   xattr -dr com.apple.quarantine "$dest/Jarvis.app" 2>/dev/null || true
 
   if [ "$open" -eq 1 ]; then open "$dest/Jarvis.app"; fi
-  say "Jarvis is installed in $dest/Jarvis.app"
+  say "Ultron is installed in $dest/Ultron.app"
 }
 
 install_linux() {
@@ -119,7 +118,7 @@ EOF
 
 main() {
   local version="${JARVIS_VERSION:-}" open=1
-  local repo="${JARVIS_REPO:-EricTechPro/jarvis}"
+  local repo="${ULTRON_REPO:-YOUR_GITHUB_USER/ultron}"
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -144,7 +143,7 @@ main() {
   if [ "$os" = Darwin ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || echo 0)" = 1 ]; then arch="arm64"; fi
 
   local name
-  name="$(asset_for "$os-$arch")" || die "there's no Jarvis build for $os $arch yet. Builds exist for macOS (Apple silicon and Intel) and Linux x86_64; Windows uses get.ps1." 1
+  name="$(asset_for "$os-$arch")" || die "there's no Ultron build for $os $arch yet. Builds exist for macOS (Apple silicon and Intel) and Linux x86_64; Windows uses get.ps1." 1
   if [ "$os" = Darwin ] && ! { have hdiutil && have ditto; }; then die "hdiutil and ditto are missing; is this really macOS?" 69; fi
 
   local url="${JARVIS_URL:-}"
@@ -159,8 +158,8 @@ main() {
   # shellcheck disable=SC2064
   trap "hdiutil detach -quiet '$tmp/mnt' >/dev/null 2>&1 || true; rm -rf '$tmp'" EXIT INT TERM
 
-  say "Jarvis installer"
-  say "-> downloading $url"
+say "Ultron installer"
+say "-> downloading $url"
   curl -fL --progress-bar "$url" -o "$tmp/$name" \
     || die "download failed: $url. Check your internet connection, or that the release exists." 1
 

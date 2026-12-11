@@ -717,6 +717,8 @@
         el('span', { className: 'acct-label', 'data-tip': 'llama.cpp, vLLM, oMLX or any OpenAI-compatible server.' }, 'Another server'),
         el('span', { className: 'row-btns' }, link(open ? 'Cancel' : 'Add server', () => toggleKey(ADD), { k: `addkey:${ADD}`, aria: open ? 'Cancel adding a server' : 'Add a server' }))),
       open ? el('div', { className: 'addserver', 'data-anim': `key-${ADD}` },
+        // NVIDIA quick-add
+        el('button', { className: 'px btn ghost mini', onclick: () => { a.label = 'NVIDIA'; a.url = 'https://integrate.api.nvidia.com/v1'; a.images = true; render(`img:${ADD}`); } }, 'Use NVIDIA'),
         el('div', { className: 'keyform' }, field(`key-${ADD}`, 'label', 'Server name', { placeholder: 'Name', max: 40 }), field(`${ADD}-url`, 'url', 'Server address', { placeholder: 'http://127.0.0.1:8080', max: 500 })),
         el('div', { className: 'keyform' }, field(`${ADD}-key`, 'key', 'API key (optional)', { type: 'password', max: 1000 }), btn('Save', save, { k: `save:${ADD}` })),
         toggle('Its models can see images', 'Most servers don\'t say, so tell me.', a.images, () => { a.images = !a.images; render(`img:${ADD}`); }, `img:${ADD}`)) : null);
@@ -978,6 +980,7 @@
             { off: 'Everything beside your cursor, as usual.', spread: 'Everything in the notch, widening sideways.', drop: state.notchReal ? 'Everything in a capsule that drops from the notch.' : 'Everything in a capsule at the top of the screen.' })) : null,
         state.gameMode != null ? toggle('Game mode', 'In a fullscreen game, I move to a panel at the edge of the screen.', state.gameMode, () => act('gamemode'), 'gamemode') : null,
         toggle('Allow file edits and commands', 'Change files and run commands', state.actions, () => act('actions'), 'actions'),
+        toggle('Per-app allowlist', 'Apps Ultron may click/type in', state.perAppAllowlist ?? [], () => act('perapplist'), 'perapplist'),
         state.actions ? toggle('Skip Allow prompts', 'Go ahead without asking first. Blocked steps stay blocked.', state.skipAllow, () => act('skipallow'), 'skipallow') : null,
         state.learnSkills != null ? toggle('Learn skills', 'After a long task that worked, I keep the how-to for next time.', state.learnSkills, () => act('learnskills'), 'learnskills') : null,
         state.login ? toggle('Open at login', null, state.login.on, () => act('login'), 'login') : null,
@@ -1150,8 +1153,56 @@
     ];
   }
 
+  // ---------------------------------------------------------------- activity log
+  // What Ultron did this session: files read/written, commands run, apps clicked.
+  // Read from Data/logs/YYYY-MM-DD.log, one line per event, kept 7 days.
+  // Typed text is reduced to its length; only show times and allowed/asked you.
+  function activityPage() {
+    const dataDir = state.dataDir ?? '';
+    const logDir = path.join(dataDir, 'logs');
+    const today = new Date().toLocaleDateString('en-CA');
+    const yesterday = new Date(Date.now() - 86400000).toLocaleDateString('en-CA');
+    let content = '';
+    // Try reading today's and yesterday's log
+    const days = [today, yesterday].filter((d) => d);
+    for (const day of days) {
+      const logFile = path.join(logDir, `${day}.log`);
+      try {
+        const lines = fs.readFileSync(logFile, 'utf8').split('\n').filter((l) => l.trim());
+        for (const line of lines) {
+          // line format: YYYY-MM-DDTHH:mm:ssZ kind data
+          const match = line.match(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
+          if (match) {
+            const time = match[0].replace('T', ' at ').replace('Z', '');
+            // kind is the first word after the timestamp
+            const rest = line.substring(match[0].length).trim();
+            const parts = rest.split(' ', 2);
+            const kind = parts[0] || 'event';
+            const data = parts[1] || '';
+            // Reduce data: if it's a long thing, just show its length
+            const displayData = typeof data === 'string' ? `[${data.length} chars]` : String(data).length > 0 ? String(data).substring(0, 200) : '';
+            content += `${time} ${kind}: ${displayData}\n`;
+          } else {
+            content += line + '\n';
+          }
+        }
+      } catch {}
+    }
+    const empty = content ? null : 'No activity log found';
+    return [
+      el('div', { className: 'group paged' },
+        el('div', { className: 'ghead' },
+          el('h2', {}, 'Activity log'),
+          el('p', { textContent: `Showing ${days.length} day${days.length > 1 ? 's' : ''} of activity` })),
+        el('div', { className: 'pagebox' },
+          content ? el('pre', { textContent: content }) : el('p', { className: 'empty', textContent: empty })),
+      ),
+      foot(null, null),
+    ];
+  }
+
   // ---------------------------------------------------------------- render
-  const PANES = { home, memory, abilities: abilitiesPage, model: modelPage, appearance: appearancePage, speaking: speakingPage, listening: listeningPage, shortcuts: shortcutsPage, general: generalPage, secondbrain: secondBrainPage, whatsnew: whatsNewPage };
+  const PANES = { home, memory, abilities: abilitiesPage, model: modelPage, appearance: appearancePage, speaking: speakingPage, listening: listeningPage, shortcuts: shortcutsPage, general: generalPage, secondbrain: secondBrainPage, whatsnew: whatsNewPage, activity: activityPage };
   // focusKey: what to focus after (a data-k, or an element id); otherwise whatever had focus keeps it.
   function render(focusKey, animate = false) {
     if (!state) return;
@@ -1268,6 +1319,12 @@
   });
   // The recent list's "2m ago" stays true while it's open.
   setInterval(() => { if (tab === 'home' && !document.hidden) render(); }, 30000);
+
+  // Kill switch: Ctrl+Alt+Esc immediately cancels the current agent turn,
+  // stops any running command, stops speech, and shows a "Stopped" note.
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.altKey && e.key === 'Escape') { act('stop'); return; }
+  });
 
   // Switching on and off. main.rs calls these as it shows the window and before it hides it. One listener, and it
   // only acts on the animation that's playing now: a close cut short (the window hides on the last frame, which
