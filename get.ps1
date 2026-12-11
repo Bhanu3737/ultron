@@ -22,23 +22,23 @@
   # Keep in step with the "Attach to a draft release" step in .github/workflows/release.yml.
 $name = 'Ultron-windows-x64-setup.exe'
 $repo = if ($env:ULTRON_REPO) { $env:ULTRON_REPO } else { 'YOUR_GITHUB_USER/ultron' }
-  $url = $env:JARVIS_URL
+  $url = $env:ULTRON_URL
   if (-not $url) {
-    if ($env:JARVIS_VERSION) { $url = "https://github.com/$repo/releases/download/$($env:JARVIS_VERSION)/$name" }
+    if ($env:ULTRON_VERSION) { $url = "https://github.com/$repo/releases/download/$($env:ULTRON_VERSION)/$name" }
     else { $url = "https://github.com/$repo/releases/latest/download/$name" }
   }
 
   if (-not [Environment]::Is64BitOperatingSystem) {
-    Write-Host 'error: Jarvis needs 64-bit Windows.' -ForegroundColor Red
+    Write-Host 'error: Ultron needs 64-bit Windows.' -ForegroundColor Red
     exit 1
   }
 
-  $tmp = Join-Path ([IO.Path]::GetTempPath()) ('jarvis-' + [Guid]::NewGuid().ToString('N'))
+  $tmp = Join-Path ([IO.Path]::GetTempPath()) ('ultron-' + [Guid]::NewGuid().ToString('N'))
   New-Item -ItemType Directory -Force -Path $tmp | Out-Null
   $setup = Join-Path $tmp $name
 
   try {
-    Write-Host 'Jarvis installer'
+    Write-Host 'Ultron installer'
     Write-Host "-> downloading $url"
     $curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue
     if ($curl) {
@@ -51,7 +51,7 @@ $repo = if ($env:ULTRON_REPO) { $env:ULTRON_REPO } else { 'YOUR_GITHUB_USER/ultr
     if (-not (Test-Path $setup) -or (Get-Item $setup).Length -lt 1MB) { throw "download failed: $url" }
 
     # Close a running copy so the installer can replace it (roamies: its program name before the rename).
-    $dirs = @((Join-Path $env:LOCALAPPDATA 'Jarvis'), (Join-Path $env:ProgramFiles 'Jarvis'))
+    $dirs = @((Join-Path $env:LOCALAPPDATA 'Ultron'), (Join-Path $env:ProgramFiles 'Ultron'))
     Get-Process -Name ultron, roamies -ErrorAction SilentlyContinue | Where-Object {
       $p = $_.Path; $p -and ($dirs | Where-Object { $p.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) })
     } | Stop-Process -Force -ErrorAction SilentlyContinue
@@ -61,11 +61,11 @@ $repo = if ($env:ULTRON_REPO) { $env:ULTRON_REPO } else { 'YOUR_GITHUB_USER/ultr
     if ($proc.ExitCode -ne 0) { throw "the installer failed (exit code $($proc.ExitCode))" }
 
     $app = $dirs | ForEach-Object { Join-Path $_ 'ultron.exe' } | Where-Object { Test-Path $_ } | Select-Object -First 1
-    if (-not $app) { throw 'the installer finished, but Jarvis is not where it should be' }
+    if (-not $app) { throw 'the installer finished, but Ultron is not where it should be' }
     # The programs an install from before the rename left beside it (roamies.exe and its helpers): unused now.
     Get-ChildItem (Split-Path $app) -Filter 'roamies*.exe' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
 
-    if ($env:JARVIS_NO_OPEN -ne '1') { Start-Process -FilePath $app }
+    if ($env:ULTRON_NO_OPEN -ne '1') { Start-Process -FilePath $app }
     Write-Host "Ultron is installed in $(Split-Path $app)" -ForegroundColor Green
   } catch {
     Write-Host "error: $($_.Exception.Message)" -ForegroundColor Red

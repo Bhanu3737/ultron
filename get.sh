@@ -53,36 +53,36 @@ install_macos() {
     die "the disk image has no app inside."
   fi
 
-  dest="${JARVIS_APP_DIR:-/Applications}"
-  if [ -z "${JARVIS_APP_DIR:-}" ] && [ ! -w "$dest" ]; then
+  dest="${ULTRON_APP_DIR:-/Applications}"
+  if [ -z "${ULTRON_APP_DIR:-}" ] && [ ! -w "$dest" ]; then
     dest="$HOME/Applications"
     mkdir -p "$dest"
-    warn "/Applications isn't writable for this user, so Jarvis goes in $dest."
+    warn "/Applications isn't writable for this user, so Ultron goes in $dest."
   fi
 
   # Quit a running copy first so the new one replaces it cleanly.
-  osascript -e 'tell application id "com.erictech.jarvis" to quit' >/dev/null 2>&1 || true
+  osascript -e 'tell application id "com.ultron.desktop" to quit' >/dev/null 2>&1 || true
   # The menu bar app keeps running after that quit, so the old version would stay in memory: end it and its helpers
   # (the Node sidecar leads its own process group and outlives it otherwise), waiting up to 5 s.
   pkill -f '/Ultron\.app/Contents/MacOS/' >/dev/null 2>&1 || true
-  for _ in 1 2 3 4 5; do pgrep -f '/Jarvis\.app/Contents/MacOS/' >/dev/null 2>&1 || break; sleep 1; done
+  for _ in 1 2 3 4 5; do pgrep -f '/Ultron\.app/Contents/MacOS/' >/dev/null 2>&1 || break; sleep 1; done
 
   say "-> installing to $dest/Ultron.app"
-  rm -rf "$dest/Jarvis.app"
-  ditto "$app" "$dest/Jarvis.app" || { hdiutil detach -quiet "$mnt" || true; die "couldn't copy Jarvis.app to $dest."; }
+  rm -rf "$dest/Ultron.app"
+  ditto "$app" "$dest/Ultron.app" || { hdiutil detach -quiet "$mnt" || true; die "couldn't copy Ultron.app to $dest."; }
   hdiutil detach -quiet "$mnt" || true
   # Belt and braces: curl sets no quarantine flag, but clear one if something else did.
-  xattr -dr com.apple.quarantine "$dest/Jarvis.app" 2>/dev/null || true
+  xattr -dr com.apple.quarantine "$dest/Ultron.app" 2>/dev/null || true
 
-  if [ "$open" -eq 1 ]; then open "$dest/Jarvis.app"; fi
+  if [ "$open" -eq 1 ]; then open "$dest/Ultron.app"; fi
   say "Ultron is installed in $dest/Ultron.app"
 }
 
 install_linux() {
   local file="$1" open="$2" dir bin apps
-  dir="${JARVIS_APP_DIR:-$HOME/Applications}"
+  dir="${ULTRON_APP_DIR:-$HOME/Applications}"
   mkdir -p "$dir"
-  bin="$dir/Jarvis.AppImage"
+  bin="$dir/Ultron.AppImage"
   apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
   mkdir -p "$apps"
 
@@ -92,10 +92,10 @@ install_linux() {
   chmod +x "$bin.new"
   mv -f "$bin.new" "$bin"
 
-  cat > "$apps/jarvis.desktop" <<EOF
+  cat > "$apps/ultron.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Jarvis
+Name=Ultron
 Comment=AI desktop companion
 Exec="$bin" %U
 Terminal=false
@@ -103,21 +103,21 @@ Categories=Utility;
 EOF
 
   if ! ldconfig -p 2>/dev/null | grep -q 'libfuse\.so\.2'; then
-    warn "AppImages need FUSE 2 (libfuse2 / fuse-libs). If Jarvis doesn't start, install it with your package manager."
+    warn "AppImages need FUSE 2 (libfuse2 / fuse-libs). If Ultron doesn't start, install it with your package manager."
   fi
 
   if [ "$open" -eq 1 ]; then
     if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
       nohup "$bin" >/dev/null 2>&1 &
     else
-      say "No desktop session found, so Jarvis wasn't started. Start it from your app menu."
+      say "No desktop session found, so Ultron wasn't started. Start it from your app menu."
     fi
   fi
-  say "Jarvis is installed in $bin"
+  say "Ultron is installed in $bin"
 }
 
 main() {
-  local version="${JARVIS_VERSION:-}" open=1
+  local version="${ULTRON_VERSION:-}" open=1
   local repo="${ULTRON_REPO:-YOUR_GITHUB_USER/ultron}"
 
   while [ $# -gt 0 ]; do
@@ -146,7 +146,7 @@ main() {
   name="$(asset_for "$os-$arch")" || die "there's no Ultron build for $os $arch yet. Builds exist for macOS (Apple silicon and Intel) and Linux x86_64; Windows uses get.ps1." 1
   if [ "$os" = Darwin ] && ! { have hdiutil && have ditto; }; then die "hdiutil and ditto are missing; is this really macOS?" 69; fi
 
-  local url="${JARVIS_URL:-}"
+  local url="${ULTRON_URL:-}"
   if [ -z "$url" ]; then
     if [ -n "$version" ]; then url="https://github.com/$repo/releases/download/$version/$name"
     else url="https://github.com/$repo/releases/latest/download/$name"
@@ -154,7 +154,7 @@ main() {
   fi
 
   local tmp
-  tmp="$(mktemp -d 2>/dev/null || mktemp -d -t jarvis)"
+  tmp="$(mktemp -d 2>/dev/null || mktemp -d -t ultron)"
   # shellcheck disable=SC2064
   trap "hdiutil detach -quiet '$tmp/mnt' >/dev/null 2>&1 || true; rm -rf '$tmp'" EXIT INT TERM
 
