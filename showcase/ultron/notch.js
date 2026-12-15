@@ -21,9 +21,9 @@
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 
   // ---------- look ----------
-  const INK = '#dcfff6', ACCENT = '#7DF9FF';
+  const INK = '#dcfff6', ACCENT = '#ff7d88';
   // The LED levels ULTRON is drawn in (12-sidekick.js), level 0 never drawn here: the capsule is the dark.
-  const PAL = [null, 'rgb(14,92,96)', 'rgb(40,196,184)', 'rgb(30,144,255)', 'rgb(230,255,250)'];
+  const PAL = [null, 'rgb(96,14,21)', 'rgb(196,40,53)', 'rgb(255,30,49)', 'rgb(230,255,250)'];
   const L = PAL.length - 1;
   // Fillet where the capsule meets the top edge, flowing into the screen like the notch's own corners.
   const FILLET = 9;
@@ -36,7 +36,7 @@
   const css = `
 .nc { --ink: ${INK}; --ink-2: rgba(220,255,246,.62); --ink-3: rgba(220,255,246,.38); --accent: ${ACCENT};
   --w: 180px; --h: 32px; --r: 0px; --f: ${FILLET}px;
-  --y: 0px; --gl: .4; --gr: .4; --glow-a: #6fd6ff; --glow-b: #2a6bff;
+  --y: 0px; --gl: .4; --gr: .4; --glow-a: #ff6f7b; --glow-b: #ff2a3c;
   position: fixed; top: var(--y); left: 50%; z-index: 9; box-sizing: border-box; width: var(--w); height: var(--h);
   transform-origin: 50% 0;
   /* Centred by its left edge (the host sets it from var(--w)), never a percentage translate: WebKit freezes those at
@@ -59,7 +59,7 @@
 /* Drop: a floating pill, no fillets (the neck joins it to the notch instead), a shadow to lift it off the page. */
 .nc.drop::before, .nc.drop::after { display: none; }
 .nc.drop { background: #000; border-radius: var(--r); }
-.nc.drop.compact, .nc.drop.full { box-shadow: 0 12px 32px rgba(0, 0, 0, .34), 0 2px 6px rgba(0, 0, 0, .3), 0 0 0 1px rgba(120, 190, 255, .07); }
+.nc.drop.compact, .nc.drop.full { box-shadow: 0 12px 32px rgba(0, 0, 0, .34), 0 2px 6px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 120, 131, .07); }
 .nc.drop.hot { cursor: pointer; }
 .nc.drop.full.hot { cursor: default; }
 /* Drop: the name on the left glow, the globe in the middle like a camera lens, the status on the right glow. */
@@ -72,7 +72,7 @@
 .nc.drop .nc-body { --cw: var(--w); top: 0; left: calc(50% - var(--cw) / 2); right: auto; width: var(--cw); padding: 14px 20px 16px;
   height: var(--row); overflow: hidden; box-sizing: border-box; opacity: 0;
   background: #000; border-radius: 22px; pointer-events: none;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, .34), 0 2px 6px rgba(0, 0, 0, .3), 0 0 0 1px rgba(120, 190, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .06);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .34), 0 2px 6px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 120, 131, .07), inset 0 1px 0 rgba(255, 255, 255, .06);
   transition: opacity .12s ease .2s, --cw .32s cubic-bezier(.4, 0, .2, 1), height .3s cubic-bezier(.4, 0, .2, 1), top .32s cubic-bezier(.4, 0, .2, 1); }
 .nc.drop.full .nc-body { --cw: var(--bw, 440px); top: calc(var(--row) + 8px); height: var(--bh, auto); opacity: 1; pointer-events: auto;
   transition: opacity .1s ease, --cw .44s cubic-bezier(.22, 1, .36, 1), height .4s cubic-bezier(.22, 1, .36, 1), top .52s cubic-bezier(.3, 1.25, .5, 1); }
@@ -81,8 +81,8 @@
 /* The pill (its black, glow and contents) stays above the card while it slides out from under it. */
 .nc.drop .nc-skin, .nc.drop .nc-row { z-index: 1; }
 .nc.drop .nc-skin { background: #000; }
-.nc.drop .nc-globe { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, #0b1626 0, #000 72%);
-  box-shadow: 0 0 0 2px #070a12, 0 0 0 3.5px rgba(255, 255, 255, .08), inset 0 0 6px #000; }
+.nc.drop .nc-globe { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, #260b0d 0, #000 72%);
+  box-shadow: 0 0 0 2px #120708, 0 0 0 3.5px rgba(255, 255, 255, .08), inset 0 0 6px #000; }
 
 /* The concave corners either side, so the capsule flows out of the top edge instead of sitting under it. */
 .nc::before, .nc::after { content: ""; position: absolute; top: 0; width: var(--f); height: var(--f); pointer-events: none; }
@@ -121,14 +121,14 @@
 .nc:not(.drop) .nc-glow.r { right: calc(var(--f) - var(--row) * 1.5); }
 /* Each state has its colour: listening cyan, thinking indigo, responding blue, waiting for an OK a calm teal,
    trouble amber. The colours ease from one to the next (registered properties, see @property below). */
-.nc[data-mode="listen"] { --glow-a: #7ff3ff; --glow-b: #1fa8ff; }
-.nc[data-mode="think"], .nc[data-mode="tool"] { --glow-a: #a9b6ff; --glow-b: #5a4dff; }
-.nc[data-mode="ask"] { --glow-a: #8ff5e0; --glow-b: #1fb5a0; }
+.nc[data-mode="listen"] { --glow-a: #ff7f8a; --glow-b: #ff1f32; }
+.nc[data-mode="think"], .nc[data-mode="tool"] { --glow-a: #ffa9b0; --glow-b: #ff4d5c; }
+.nc[data-mode="ask"] { --glow-a: #f58f97; --glow-b: #b51f2b; }
 .nc[data-mode="error"] { --glow-a: #ffcf86; --glow-b: #ff6a2f; }
-@property --glow-a { syntax: '<color>'; inherits: true; initial-value: #6fd6ff; }
-@property --glow-b { syntax: '<color>'; inherits: true; initial-value: #2a6bff; }
+@property --glow-a { syntax: '<color>'; inherits: true; initial-value: #ff6f7b; }
+@property --glow-b { syntax: '<color>'; inherits: true; initial-value: #ff2a3c; }
 .nc-mark { flex: none; color: #fff; font: 800 15px/1 "Doto", "Martian Mono", "Ultron Arabic", ui-monospace, monospace;
-  letter-spacing: .02em; text-shadow: 0 0 10px rgba(0, 30, 90, .55); white-space: nowrap; }
+  letter-spacing: .02em; text-shadow: 0 0 10px rgba(90, 0, 7, .55); white-space: nowrap; }
 .nc:not(.drop) .nc-globe { order: -1; }
 .nc:not(.drop) .nc-status { margin-left: auto; }
 .nc-row { position: absolute; left: 0; right: 0; top: 0; height: var(--row); display: flex; align-items: center; gap: 8px;
@@ -138,7 +138,7 @@
 /* desktop.html pins every canvas to the page's top-left (the sidekick's stage): not these. */
 .nc canvas { position: static; left: auto; top: auto; transform: none; will-change: auto; cursor: inherit; touch-action: auto; }
 .nc-globe { flex: none; width: 28px; height: 28px; image-rendering: pixelated; }
-.nc-status { flex: none; display: flex; align-items: center; gap: 8px; color: var(--ink); text-shadow: 0 0 10px rgba(0, 30, 90, .55); white-space: nowrap; max-width: 300px;
+.nc-status { flex: none; display: flex; align-items: center; gap: 8px; color: var(--ink); text-shadow: 0 0 10px rgba(90, 0, 7, .55); white-space: nowrap; max-width: 300px;
   overflow: hidden; text-overflow: ellipsis; }
 .nc.full .nc-status { max-width: none; }
 .nc-label { display: inline-block; overflow: hidden; text-overflow: ellipsis; will-change: transform, opacity;
@@ -571,8 +571,8 @@
     };
     wctx.lineCap = 'round'; wctx.lineJoin = 'round';
     // An echo underneath, flipped and dim, then the glow, then a bright core.
-    path(-0.55); wctx.strokeStyle = 'rgba(70, 140, 255, .35)'; wctx.lineWidth = 1.2; wctx.shadowBlur = 0; wctx.stroke();
-    path(1); wctx.strokeStyle = 'rgba(80, 170, 255, .55)'; wctx.lineWidth = 3.2; wctx.shadowColor = '#3d8bff'; wctx.shadowBlur = 8; wctx.stroke();
+    path(-0.55); wctx.strokeStyle = 'rgba(255, 70, 85, .35)'; wctx.lineWidth = 1.2; wctx.shadowBlur = 0; wctx.stroke();
+    path(1); wctx.strokeStyle = 'rgba(255, 80, 95, .55)'; wctx.lineWidth = 3.2; wctx.shadowColor = '#ff3d4d'; wctx.shadowBlur = 8; wctx.stroke();
     path(1); wctx.strokeStyle = '#e9fbff'; wctx.lineWidth = 1.3; wctx.shadowBlur = 0; wctx.stroke();
   };
 

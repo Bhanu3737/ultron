@@ -7,7 +7,7 @@
   const R = window.Ultron;
   if (!R || typeof document === 'undefined') return;
   // The pen's colours and size, the same as ink.js and voice/ink.swift.
-  const ACC = '#7DF9FF', EDGE = 'rgba(3,39,34,0.6)', RADIUS = 2.8;
+  const ACC = '#ff7d88', EDGE = 'rgba(39,3,6,0.6)', RADIUS = 2.8;
   const reducedMQ = matchMedia('(prefers-reduced-motion: reduce)');
   const loc = (x, y) => [x - (R.origin?.x ?? 0), y - (R.origin?.y ?? 0)];
   let cv = null, ctx = null, raf = 0, cur = null;

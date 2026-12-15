@@ -11,10 +11,10 @@
   /* Motion: the CRT switch-on when it opens, and the switch-off when it closes (main.rs waits --shut). */
   --open: 240ms; --shut: 150ms;
   /* Dark-steel accent: blue LED on a black panel */
-  --accent: rgb(30, 144, 255);
+  --accent: rgb(255, 30, 49);
   --accent-ink: white;
   --accent-hi: rgb(173, 216, 230);
-  --accent-lo: rgb(10, 100, 150);
+  --accent-lo: rgb(150, 10, 22);
 }
 /* The window is transparent and so is the page; the frame is its own box (a body background would be
    painted across the whole window), so the panel can switch on and off as its own shape. */
@@ -22,7 +22,7 @@ html, body { height: 100%; background: transparent; }
 .frame {
   height: 100%; display: flex; flex-direction: column; overflow: hidden;
   background:
-    radial-gradient(circle at 50% 50%, rgba(80, 210, 190, 0.07) 0.9px, transparent 1.3px) 0 0 / 8px 8px,
+    radial-gradient(circle at 50% 50%, rgba(210, 80, 91, 0.07) 0.9px, transparent 1.3px) 0 0 / 8px 8px,
     var(--bg);
   color: var(--ink);
   border: 1px solid var(--line-hi);
@@ -77,7 +77,7 @@ html, body { height: 100%; background: transparent; }
 .head { display: flex; align-items: center; gap: 8px; padding: 6px var(--gut) 6px 4px; }
 .head-text { min-width: 0; flex: 1; display: grid; }
 /* Ultron stands on a small LED pad, like the setup guide's. */
-.avatar { flex: none; width: 100px; height: 74px; margin-inline-end: -10px; background: radial-gradient(closest-side, rgba(30, 144, 255, 0.10), transparent) 50% 92% / 70% 22% no-repeat; }
+.avatar { flex: none; width: 100px; height: 74px; margin-inline-end: -10px; background: radial-gradient(closest-side, rgba(255, 30, 49, 0.10), transparent) 50% 92% / 70% 22% no-repeat; }
 /* Something it says (a new look, an update; not the setup guide's .quip bubble): in the status line's place for a moment, typed in its own font. */
 .head-text .by, .head-text .saying { grid-area: 2 / 1; }
 .saying {
@@ -126,7 +126,7 @@ html, body { height: 100%; background: transparent; }
   --bc: transparent; --fill: transparent;
   transition: color 120ms steps(2, end);
 }
-.navi:hover { color: var(--ink); --fill: rgba(30, 144, 255, 0.05); }
+.navi:hover { color: var(--ink); --fill: rgba(255, 30, 49, 0.05); }
 .navi[aria-current="page"] { color: var(--accent); font-weight: 700; --fill: #2a0b0f; --bc: var(--accent); }
 /* Needs you (an update, no account): one small LED at the end, nothing more. */
 .navi .dot { display: none; width: 6px; height: 6px; margin-inline-start: auto; background: var(--accent); }
@@ -246,7 +246,7 @@ html, body { height: 100%; background: transparent; }
 .arm > .yes { opacity: 0; }
 .arm[aria-pressed="true"] > .no { opacity: 0; }
 .arm[aria-pressed="true"] > .yes { opacity: 1; color: var(--accent-ink); background: var(--danger); animation: arm-blink 600ms steps(2, end) 2; }
-@keyframes arm-blink { 50% { background: rgb(30, 144, 255); } }
+@keyframes arm-blink { 50% { background: rgb(255, 30, 49); } }
 
 /* Memory and commitment rows: no marker, just the text and its tick (done) and X (forget, drop). Pressed, a tick or
    X becomes Confirm in place and the row's other one folds away; both ease in and out. */
@@ -332,7 +332,7 @@ html, body { height: 100%; background: transparent; }
 /* Centred on the 4px track: (4 - 12) / 2. */
 .effort-range::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: 12px; height: 12px; margin-top: -4px; border: 0; border-radius: 0;
-background: var(--accent); box-shadow: 0 0 8px rgba(30, 144, 255, 0.6); cursor: pointer;
+background: var(--accent); box-shadow: 0 0 8px rgba(255, 30, 49, 0.6); cursor: pointer;
 }
 .effort-range::-moz-range-track { height: 4px; background: var(--line); }
 .effort-range::-moz-range-progress { height: 4px; background: var(--accent); }

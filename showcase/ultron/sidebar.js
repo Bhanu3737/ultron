@@ -12,7 +12,7 @@
   el.setAttribute('aria-hidden', 'true');
   Object.assign(el.style, {
     position: 'fixed', top: '0', right: '0', bottom: '0', width: `${W_PANEL}px`, pointerEvents: 'none',
-    background: 'linear-gradient(90deg, rgba(12,22,24,0) 0%, rgba(12,22,24,0.72) 14%, rgba(12,22,24,0.82) 100%)',
+    background: 'linear-gradient(90deg, rgba(24,12,13,0) 0%, rgba(24,12,13,0.72) 14%, rgba(24,12,13,0.82) 100%)',
     borderLeft: '1px solid rgba(255, 32, 55,0.18)', opacity: '0', transition: 'opacity 0.35s ease',
   });
   // First in the page, so Ultron and the cards (drawn after it) are on top of it.
